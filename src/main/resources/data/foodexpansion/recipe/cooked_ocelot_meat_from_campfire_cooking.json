@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "foodexpansion:ocelot_meat"
+  },
+  "result": {
+    "id": "foodexpansion:cooked_ocelot_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 600,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedOcelotMeat"
+    }
+  ]
+}
