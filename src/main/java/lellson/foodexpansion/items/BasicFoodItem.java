@@ -10,6 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
+
 public class BasicFoodItem extends Item {
     private final boolean isSoup;
 
@@ -23,11 +25,11 @@ public class BasicFoodItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
-        if (stack.getItem().equals(FoodItems.JELLY)) {
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        if (Objects.requireNonNull(stack.getItem()).equals(FoodItems.JELLY)) {
             return 64;
         } else {
-            return super.getUseDuration(stack);
+            return super.getUseDuration(stack, entity);
         }
     }
 

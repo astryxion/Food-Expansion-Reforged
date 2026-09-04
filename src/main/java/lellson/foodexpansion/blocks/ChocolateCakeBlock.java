@@ -18,13 +18,13 @@ public class ChocolateCakeBlock extends CakeBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level worldIn, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level worldIn, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
         if (worldIn.isClientSide()) {
             if (this.eatSlice(worldIn, pos, state, player).consumesAction()) {
                 return InteractionResult.SUCCESS;
             }
 
-            if (player.getItemInHand(hand).isEmpty()) {
+            if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
                 return InteractionResult.CONSUME;
             }
         }

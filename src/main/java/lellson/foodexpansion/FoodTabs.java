@@ -9,7 +9,7 @@ import net.minecraft.world.item.CreativeModeTab;
 public class FoodTabs {
     public static final CreativeModeTab FOOD_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            new ResourceLocation(Reference.MODID, "foodexpansion_tab"),
+            ResourceLocation.fromNamespaceAndPath(Reference.MODID, "foodexpansion_tab"),
             CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("itemGroup.foodexpansion_tab"))
                     .icon(FoodItems.BACON_AND_EGG::getDefaultInstance)

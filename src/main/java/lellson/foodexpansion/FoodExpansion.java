@@ -4,6 +4,7 @@ import lellson.foodexpansion.config.ModConfig;
 import lellson.foodexpansion.crafting.conditions.ConfigEnabledCondition;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,7 +40,7 @@ public class FoodExpansion implements ModInitializer {
         FoodTabs.init();
         ConfigEnabledCondition.register();
 
-        FoodItems.increaseStackSizes();
+        DefaultItemComponentEvents.MODIFY.register(FoodItems::increaseStackSizes);
 
         addDrop(FoodExpansionConfig.disableSquidDrop, Squid.class, FoodItems.SQUID, FoodItems.COOKED_SQUID, 2);
         addDrop(FoodExpansionConfig.disableHorseMeatDrop, Horse.class, FoodItems.HORSE_MEAT, FoodItems.COOKED_HORSE_MEAT, 3, true);
@@ -75,7 +76,7 @@ public class FoodExpansion implements ModInitializer {
 
     public static boolean isBowl(Item item) {
         for (String s : FoodExpansionConfig.bowlStackSizeItems) {
-            Item bowl = BuiltInRegistries.ITEM.get(new ResourceLocation(s));
+            Item bowl = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
 
             if (bowl != null && bowl.equals(item)) {
                 return true;

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "foodexpansion:bat_wing"
+  },
+  "result": {
+    "id": "foodexpansion:cooked_bat_wing",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedBatWing"
+    }
+  ]
+}

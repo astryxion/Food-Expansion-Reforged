@@ -1,4 +1,0 @@
-accessWidener	v1	named
-
-mutable	field	net/minecraft/world/item/Item	maxStackSize	I
-accessible	field	net/minecraft/world/item/Item	maxStackSize	I

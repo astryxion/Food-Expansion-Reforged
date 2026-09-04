@@ -4,7 +4,9 @@ import lellson.foodexpansion.items.BasicFoodItem;
 import lellson.foodexpansion.items.ForbiddenFruitItem;
 import lellson.foodexpansion.items.LollipopItem;
 import lellson.foodexpansion.items.NetherWartSoupItem;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -53,6 +55,7 @@ public class FoodItems {
     public static final Item POLAR_BEAR_MEAT = register("polar_bear_meat", new BasicFoodItem(FoodTypes.POLAR_BEAR_MEAT));
     public static final Item COOKED_POLAR_BEAR_MEAT = register("cooked_polar_bear_meat", new BasicFoodItem(FoodTypes.COOKED_POLAR_BEAR_MEAT));
 
+    //NEW FOOD ITEMS
     public static final Item VEGGIE_STEW = register("veggie_stew", new BasicFoodItem(FoodTypes.VEGGIE_STEW, true));
     public static final Item BAT_SOUP = register("bat_soup", new BasicFoodItem(FoodTypes.BAT_SOUP, true));
     public static final Item GOLDEN_FEAST = register("golden_feast", new BasicFoodItem(FoodTypes.GOLDEN_FEAST));
@@ -61,7 +64,7 @@ public class FoodItems {
     public static final Item STARVING_FRUIT = register("starving_fruit", new ForbiddenFruitItem(false));
 
     private static Item register(String name, Item item) {
-        Item registered = Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(Reference.MODID, name), item);
+        Item registered = Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(Reference.MODID, name), item);
         ITEMS.add(registered);
         return registered;
     }
@@ -70,12 +73,12 @@ public class FoodItems {
         // Static init
     }
 
-    public static void increaseStackSizes() {
+    public static void increaseStackSizes(DefaultItemComponentEvents.ModifyContext context) {
         for (String s : FoodExpansionConfig.bowlStackSizeItems) {
-            Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(s));
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
             if (item != null && item != Items.AIR) {
                 LogManager.getLogger(Reference.MODID).info("Food Expansion (Reborn): Increasing stack of " + s + "...");
-                item.maxStackSize = 64;
+                context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             } else {
                 LogManager.getLogger(Reference.MODID).warn("Food Expansion (Reborn): Couldn't increase stack size. " + s + " is not a valid item!");
             }

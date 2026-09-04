@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class FoodBlocks {
-    public static final Block CHOCOLATE_CAKE = register("chocolate_cake", new ChocolateCakeBlock(BlockBehaviour.Properties.copy(Blocks.CAKE).strength(0.5F).sound(SoundType.WOOL)));
+    public static final Block CHOCOLATE_CAKE = register("chocolate_cake", new ChocolateCakeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).strength(0.5F).sound(SoundType.WOOL)));
     public static final Item CHOCOLATE_CAKE_ITEM = Registry.register(BuiltInRegistries.ITEM, id("chocolate_cake"), new BlockItem(CHOCOLATE_CAKE, new Item.Properties()));
 
     private static Block register(String name, Block block) {
@@ -20,7 +20,7 @@ public class FoodBlocks {
     }
 
     private static ResourceLocation id(String name) {
-        return new ResourceLocation(Reference.MODID, name);
+        return ResourceLocation.fromNamespaceAndPath(Reference.MODID, name);
     }
 
     public static void init() {
