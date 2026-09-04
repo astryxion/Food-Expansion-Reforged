@@ -64,10 +64,10 @@ public class FoodItems {
         for (String s : FoodExpansionConfig.bowlStackSizeItems) {
             Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
             if (item != null) {
-                LogManager.getLogger(Reference.MODID).info("Food Expansion: Increasing stack of " + s + "...");
+                LogManager.getLogger(Reference.MODID).info("Food Expansion (Reborn): Increasing stack of " + s + "...");
                 event.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             } else {
-                LogManager.getLogger(Reference.MODID).warn("Food Expansion: Couldn't increase stack size. " + s + " is not a valid item!");
+                LogManager.getLogger(Reference.MODID).warn("Food Expansion (Reborn): Couldn't increase stack size. " + s + " is not a valid item!");
             }
         }
     }

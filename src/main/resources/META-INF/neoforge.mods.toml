@@ -1,13 +1,14 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/raulsmartin/Food-Expansion/issues"
+issueTrackerURL="https://github.com/astryxion/Food-Expansion-Reborn/issues"
 showAsResourcePack=false
 
 [[mods]]
     modId="${mod_id}"
     version="${mod_version}"
     displayName="${mod_name}"
+    displayURL="https://github.com/astryxion/Food-Expansion-Reborn"
     logoFile="logo.png"
     credits="${mod_credits}"
     authors="${mod_authors}"
