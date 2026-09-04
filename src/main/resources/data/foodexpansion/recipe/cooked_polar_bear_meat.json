@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "foodexpansion:polar_bear_meat"
-  },
+  "ingredient": "foodexpansion:polar_bear_meat",
   "result": {
     "id": "foodexpansion:cooked_polar_bear_meat",
     "count": 1

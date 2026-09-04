@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:egg"
-    }
+    "minecraft:carrot",
+    "minecraft:wheat",
+    "minecraft:egg"
   ],
   "result": {
     "id": "foodexpansion:carrot_pie"

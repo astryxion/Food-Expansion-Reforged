@@ -3,7 +3,6 @@ package lellson.foodexpansion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -15,8 +14,6 @@ public class FoodTabs {
             .icon(FoodItems.BACON_AND_EGG.get()::getDefaultInstance)
             .displayItems((params, output) -> {
                 FoodItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
-                FoodBlocks.BLOCKS.getEntries().forEach(block -> output.accept(block.get()));
             })
-            .withTabsBefore(CreativeModeTabs.FOOD_AND_DRINKS)
             .build());
 }

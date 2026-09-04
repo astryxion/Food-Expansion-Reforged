@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "foodexpansion:ocelot_meat"
-  },
+  "ingredient": "foodexpansion:ocelot_meat",
   "result": {
     "id": "foodexpansion:cooked_ocelot_meat",
     "count": 1
