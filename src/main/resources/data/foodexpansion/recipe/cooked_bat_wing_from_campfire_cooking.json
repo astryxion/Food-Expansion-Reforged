@@ -1,8 +1,6 @@
 {
   "type": "minecraft:campfire_cooking",
-  "ingredient": {
-    "item": "foodexpansion:bat_wing"
-  },
+  "ingredient": "foodexpansion:bat_wing",
   "result": {
     "id": "foodexpansion:cooked_bat_wing",
     "count": 1

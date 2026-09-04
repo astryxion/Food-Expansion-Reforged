@@ -1,15 +1,13 @@
-modLoader="javafml"
-loaderVersion="${loader_version_range}"
 license="${mod_license}"
 issueTrackerURL="https://github.com/astryxion/Food-Expansion-Reborn/issues"
-showAsResourcePack=false
 
 [[mods]]
     modId="${mod_id}"
     version="${mod_version}"
     displayName="${mod_name}"
     displayURL="https://github.com/astryxion/Food-Expansion-Reborn"
-    logoFile="logo.png"
+    iconFile="logo.png"
+    bannerFile="logo.png"
     credits="${mod_credits}"
     authors="${mod_authors}"
     description='''${mod_description}'''
@@ -17,7 +15,7 @@ showAsResourcePack=false
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="BOTH"
 

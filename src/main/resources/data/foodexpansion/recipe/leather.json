@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "foodexpansion:compressed_flesh"
-  },
+  "ingredient": "foodexpansion:compressed_flesh",
   "result": {
     "id": "minecraft:leather",
     "count": 1
