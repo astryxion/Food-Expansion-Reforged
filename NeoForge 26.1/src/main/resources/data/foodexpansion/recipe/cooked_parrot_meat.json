@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "foodexpansion:parrot_meat",
+  "result": {
+    "id": "foodexpansion:cooked_parrot_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedParrotMeat"
+    }
+  ]
+}

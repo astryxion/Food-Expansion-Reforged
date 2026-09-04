@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "foodexpansion:compressed_flesh"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCompressedFlesh"
+    }
+  ]
+}

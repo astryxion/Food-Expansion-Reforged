@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "#c:seeds",
+  "result": {
+    "id": "foodexpansion:roasted_seed",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 600,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRoastedSeed"
+    }
+  ]
+}

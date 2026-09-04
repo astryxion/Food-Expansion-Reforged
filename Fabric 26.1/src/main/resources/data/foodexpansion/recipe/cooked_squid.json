@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "foodexpansion:squid",
+  "result": {
+    "id": "foodexpansion:cooked_squid",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedSquid"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "foodexpansion:squid",
+  "result": {
+    "id": "foodexpansion:cooked_squid",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedSquid"
+    }
+  ]
+}

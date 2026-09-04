@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "foodexpansion:polar_bear_meat",
+  "result": {
+    "id": "foodexpansion:cooked_polar_bear_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedPolarBearMeat"
+    }
+  ]
+}

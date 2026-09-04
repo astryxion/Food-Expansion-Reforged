@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "#c:mushrooms",
+  "result": {
+    "id": "foodexpansion:cooked_mushroom",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedMushroom"
+    }
+  ]
+}
