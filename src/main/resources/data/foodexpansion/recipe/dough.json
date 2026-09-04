@@ -1,41 +1,23 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:water_bucket"
-    }
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:water_bucket"
   ],
   "result": {
     "id": "foodexpansion:dough",
     "count": 4
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableDough"
     }
   ]

@@ -4,70 +4,111 @@ import lellson.foodexpansion.items.BasicFoodItem;
 import lellson.foodexpansion.items.ForbiddenFruitItem;
 import lellson.foodexpansion.items.LollipopItem;
 import lellson.foodexpansion.items.NetherWartSoupItem;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.Items;
 import org.apache.logging.log4j.LogManager;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
 public class FoodItems {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Reference.MODID);
+    public static final List<Item> ITEMS = new ArrayList<>();
 
-    public static final DeferredHolder<Item, Item> JELLY = ITEMS.register("jelly", () -> new BasicFoodItem(FoodTypes.JELLY));
-    public static final DeferredHolder<Item, Item> BACON = ITEMS.register("bacon", () -> new BasicFoodItem(FoodTypes.BACON));
-    public static final DeferredHolder<Item, Item> COOKED_BACON = ITEMS.register("cooked_bacon", () -> new BasicFoodItem(FoodTypes.COOKED_BACON));
-    public static final DeferredHolder<Item, Item> FRIED_EGG = ITEMS.register("fried_egg", () -> new BasicFoodItem(FoodTypes.FRIED_EGG));
-    public static final DeferredHolder<Item, Item> BACON_AND_EGG = ITEMS.register("bacon_and_egg", () -> new BasicFoodItem(FoodTypes.BACON_AND_EGG));
-    public static final DeferredHolder<Item, Item> CARROT_SEED_SOUP = ITEMS.register("carrot_seed_soup", () -> new BasicFoodItem(FoodTypes.CARROT_SEED_SOUP, true));
-    public static final DeferredHolder<Item, Item> SQUID = ITEMS.register("squid", () -> new BasicFoodItem(FoodTypes.SQUID));
-    public static final DeferredHolder<Item, Item> COOKED_SQUID = ITEMS.register("cooked_squid", () -> new BasicFoodItem(FoodTypes.COOKED_SQUID));
-    public static final DeferredHolder<Item, Item> COMPRESSED_FLESH = ITEMS.register("compressed_flesh", () -> new BasicFoodItem(FoodTypes.COMPRESSED_FLESH));
-    public static final DeferredHolder<Item, Item> CHOCOLATE_BAR = ITEMS.register("chocolate_bar", () -> new BasicFoodItem(FoodTypes.CHOCOLATE_BAR));
-    public static final DeferredHolder<Item, Item> SPIDER_SOUP = ITEMS.register("spider_soup", () -> new BasicFoodItem(FoodTypes.SPIDER_SOUP, true));
-    public static final DeferredHolder<Item, Item> NETHER_WART_SOUP = ITEMS.register("nether_wart_soup", NetherWartSoupItem::new);
-    public static final DeferredHolder<Item, Item> CACTUS_FRUIT = ITEMS.register("cactus_fruit", () -> new BasicFoodItem(FoodTypes.CACTUS_FRUIT));
-    public static final DeferredHolder<Item, Item> HORSE_MEAT = ITEMS.register("horse_meat", () -> new BasicFoodItem(FoodTypes.HORSE_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_HORSE_MEAT = ITEMS.register("cooked_horse_meat", () -> new BasicFoodItem(FoodTypes.COOKED_HORSE_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_MUSHROOM = ITEMS.register("cooked_mushroom", () -> new BasicFoodItem(FoodTypes.COOKED_MUSHROOM));
-    public static final DeferredHolder<Item, Item> CARROT_PIE = ITEMS.register("carrot_pie", () -> new BasicFoodItem(FoodTypes.CARROT_PIE));
-    public static final DeferredHolder<Item, Item> BAT_WING = ITEMS.register("bat_wing", () -> new BasicFoodItem(FoodTypes.BAT_WING));
-    public static final DeferredHolder<Item, Item> COOKED_BAT_WING = ITEMS.register("cooked_bat_wing", () -> new BasicFoodItem(FoodTypes.COOKED_BAT_WING));
-    public static final DeferredHolder<Item, Item> BLAZE_CREAM = ITEMS.register("blaze_cream", () -> new BasicFoodItem(FoodTypes.BLAZE_CREAM, true));
-    public static final DeferredHolder<Item, Item> MELON_SALAD = ITEMS.register("melon_salad", () -> new BasicFoodItem(FoodTypes.MELON_SALAD, true));
-    public static final DeferredHolder<Item, Item> ROASTED_SEED = ITEMS.register("roasted_seed", () -> new BasicFoodItem(FoodTypes.ROASTED_SEED));
-    public static final DeferredHolder<Item, Item> DOUGH = ITEMS.register("dough", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> WOLF_MEAT = ITEMS.register("wolf_meat", () -> new BasicFoodItem(FoodTypes.WOLF_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_WOLF_MEAT = ITEMS.register("cooked_wolf_meat", () -> new BasicFoodItem(FoodTypes.COOKED_WOLF_MEAT));
-    public static final DeferredHolder<Item, Item> OCELOT_MEAT = ITEMS.register("ocelot_meat", () -> new BasicFoodItem(FoodTypes.OCELOT_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_OCELOT_MEAT = ITEMS.register("cooked_ocelot_meat", () -> new BasicFoodItem(FoodTypes.COOKED_OCELOT_MEAT));
-    public static final DeferredHolder<Item, Item> LOLLIPOP = ITEMS.register("lollipop", LollipopItem::new);
-    public static final DeferredHolder<Item, Item> BEETROOT_NOODLES = ITEMS.register("beetroot_noodles", () -> new BasicFoodItem(FoodTypes.BEETROOT_NOODLES, true));
-    public static final DeferredHolder<Item, Item> PARROT_MEAT = ITEMS.register("parrot_meat", () -> new BasicFoodItem(FoodTypes.PARROT_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_PARROT_MEAT = ITEMS.register("cooked_parrot_meat", () -> new BasicFoodItem(FoodTypes.COOKED_PARROT_MEAT));
-    public static final DeferredHolder<Item, Item> LLAMA_MEAT = ITEMS.register("llama_meat", () -> new BasicFoodItem(FoodTypes.LLAMA_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_LLAMA_MEAT = ITEMS.register("cooked_llama_meat", () -> new BasicFoodItem(FoodTypes.COOKED_LLAMA_MEAT));
-    public static final DeferredHolder<Item, Item> POLAR_BEAR_MEAT = ITEMS.register("polar_bear_meat", () -> new BasicFoodItem(FoodTypes.POLAR_BEAR_MEAT));
-    public static final DeferredHolder<Item, Item> COOKED_POLAR_BEAR_MEAT = ITEMS.register("cooked_polar_bear_meat", () -> new BasicFoodItem(FoodTypes.COOKED_POLAR_BEAR_MEAT));
+    public static final Item JELLY = food("jelly", FoodTypes.JELLY, FoodTypes.JELLY_CONSUMABLE);
+    public static final Item BACON = food("bacon", FoodTypes.BACON, FoodTypes.FAST);
+    public static final Item COOKED_BACON = food("cooked_bacon", FoodTypes.COOKED_BACON, FoodTypes.FAST);
+    public static final Item FRIED_EGG = food("fried_egg", FoodTypes.FRIED_EGG);
+    public static final Item BACON_AND_EGG = food("bacon_and_egg", FoodTypes.BACON_AND_EGG);
+    public static final Item CARROT_SEED_SOUP = soup("carrot_seed_soup", FoodTypes.CARROT_SEED_SOUP);
+    public static final Item SQUID = food("squid", FoodTypes.SQUID);
+    public static final Item COOKED_SQUID = food("cooked_squid", FoodTypes.COOKED_SQUID);
+    public static final Item COMPRESSED_FLESH = food("compressed_flesh", FoodTypes.COMPRESSED_FLESH);
+    public static final Item CHOCOLATE_BAR = food("chocolate_bar", FoodTypes.CHOCOLATE_BAR);
+    public static final Item SPIDER_SOUP = soup("spider_soup", FoodTypes.SPIDER_SOUP, FoodTypes.SPIDER_SOUP_CONSUMABLE);
+    public static final Item NETHER_WART_SOUP = register("nether_wart_soup", NetherWartSoupItem::new, soupProps(FoodTypes.NETHER_WART_SOUP));
+    public static final Item CACTUS_FRUIT = food("cactus_fruit", FoodTypes.CACTUS_FRUIT);
+    public static final Item HORSE_MEAT = food("horse_meat", FoodTypes.HORSE_MEAT);
+    public static final Item COOKED_HORSE_MEAT = food("cooked_horse_meat", FoodTypes.COOKED_HORSE_MEAT);
+    public static final Item COOKED_MUSHROOM = food("cooked_mushroom", FoodTypes.COOKED_MUSHROOM);
+    public static final Item CARROT_PIE = food("carrot_pie", FoodTypes.CARROT_PIE);
+    public static final Item BAT_WING = food("bat_wing", FoodTypes.BAT_WING, FoodTypes.BAT_WING_CONSUMABLE);
+    public static final Item COOKED_BAT_WING = food("cooked_bat_wing", FoodTypes.COOKED_BAT_WING, FoodTypes.COOKED_BAT_WING_CONSUMABLE);
+    public static final Item BLAZE_CREAM = soup("blaze_cream", FoodTypes.BLAZE_CREAM, FoodTypes.BLAZE_CREAM_CONSUMABLE);
+    public static final Item MELON_SALAD = soup("melon_salad", FoodTypes.MELON_SALAD);
+    public static final Item ROASTED_SEED = food("roasted_seed", FoodTypes.ROASTED_SEED);
+    public static final Item DOUGH = register("dough", Item::new, new Item.Properties());
+    public static final Item WOLF_MEAT = food("wolf_meat", FoodTypes.WOLF_MEAT);
+    public static final Item COOKED_WOLF_MEAT = food("cooked_wolf_meat", FoodTypes.COOKED_WOLF_MEAT);
+    public static final Item OCELOT_MEAT = food("ocelot_meat", FoodTypes.OCELOT_MEAT);
+    public static final Item COOKED_OCELOT_MEAT = food("cooked_ocelot_meat", FoodTypes.COOKED_OCELOT_MEAT);
+    public static final Item LOLLIPOP = register("lollipop", LollipopItem::new, new Item.Properties().food(FoodTypes.LOLLIPOP));
+    public static final Item BEETROOT_NOODLES = soup("beetroot_noodles", FoodTypes.BEETROOT_NOODLES);
+    public static final Item PARROT_MEAT = food("parrot_meat", FoodTypes.PARROT_MEAT);
+    public static final Item COOKED_PARROT_MEAT = food("cooked_parrot_meat", FoodTypes.COOKED_PARROT_MEAT);
+    public static final Item LLAMA_MEAT = food("llama_meat", FoodTypes.LLAMA_MEAT);
+    public static final Item COOKED_LLAMA_MEAT = food("cooked_llama_meat", FoodTypes.COOKED_LLAMA_MEAT);
+    public static final Item POLAR_BEAR_MEAT = food("polar_bear_meat", FoodTypes.POLAR_BEAR_MEAT);
+    public static final Item COOKED_POLAR_BEAR_MEAT = food("cooked_polar_bear_meat", FoodTypes.COOKED_POLAR_BEAR_MEAT);
 
-    //NEW FOOD ITEMS
-    public static final DeferredHolder<Item, Item> VEGGIE_STEW = ITEMS.register("veggie_stew", () -> new BasicFoodItem(FoodTypes.VEGGIE_STEW, true));
-    public static final DeferredHolder<Item, Item> BAT_SOUP = ITEMS.register("bat_soup", () -> new BasicFoodItem(FoodTypes.BAT_SOUP, true));
-    public static final DeferredHolder<Item, Item> GOLDEN_FEAST = ITEMS.register("golden_feast", () -> new BasicFoodItem(FoodTypes.GOLDEN_FEAST));
+    public static final Item VEGGIE_STEW = soup("veggie_stew", FoodTypes.VEGGIE_STEW);
+    public static final Item BAT_SOUP = soup("bat_soup", FoodTypes.BAT_SOUP, FoodTypes.BAT_SOUP_CONSUMABLE);
+    public static final Item GOLDEN_FEAST = food("golden_feast", FoodTypes.GOLDEN_FEAST, FoodTypes.GOLDEN_FEAST_CONSUMABLE);
 
-    public static final DeferredHolder<Item, Item> FORBIDDEN_FRUIT = ITEMS.register("forbidden_fruit", () -> new ForbiddenFruitItem(true));
-    public static final DeferredHolder<Item, Item> STARVING_FRUIT = ITEMS.register("starving_fruit", () -> new ForbiddenFruitItem(false));
+    public static final Item FORBIDDEN_FRUIT = register("forbidden_fruit", p -> new ForbiddenFruitItem(p, true), new Item.Properties());
+    public static final Item STARVING_FRUIT = register("starving_fruit", p -> new ForbiddenFruitItem(p, false), new Item.Properties());
 
-    public static void increaseStackSizes(ModifyDefaultComponentsEvent event) {
+    private static Item food(String name, net.minecraft.world.food.FoodProperties food) {
+        return register(name, BasicFoodItem::new, new Item.Properties().food(food));
+    }
+
+    private static Item food(String name, net.minecraft.world.food.FoodProperties food, net.minecraft.world.item.component.Consumable consumable) {
+        return register(name, BasicFoodItem::new, new Item.Properties().food(food, consumable));
+    }
+
+    private static Item soup(String name, net.minecraft.world.food.FoodProperties food) {
+        return register(name, BasicFoodItem::new, soupProps(food));
+    }
+
+    private static Item soup(String name, net.minecraft.world.food.FoodProperties food, net.minecraft.world.item.component.Consumable consumable) {
+        return register(name, BasicFoodItem::new, soupProps(food, consumable));
+    }
+
+    private static Item.Properties soupProps(net.minecraft.world.food.FoodProperties food) {
+        return new Item.Properties().food(food).stacksTo(1).usingConvertsTo(Items.BOWL);
+    }
+
+    private static Item.Properties soupProps(net.minecraft.world.food.FoodProperties food, net.minecraft.world.item.component.Consumable consumable) {
+        return new Item.Properties().food(food, consumable).stacksTo(1).usingConvertsTo(Items.BOWL);
+    }
+
+    public static <T extends Item> T register(String name, Function<Item.Properties, T> itemFactory, Item.Properties settings) {
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Reference.MODID, name));
+        T item = itemFactory.apply(settings.setId(itemKey));
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+        ITEMS.add(item);
+        return item;
+    }
+
+    public static void init() {
+        // Static init
+    }
+
+    public static void increaseStackSizes(DefaultItemComponentEvents.ModifyContext context) {
         for (String s : FoodExpansionConfig.bowlStackSizeItems) {
-            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
-            if (item != null) {
-                LogManager.getLogger(Reference.MODID).info("Food Expansion: Increasing stack of " + s + "...");
-                event.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(s));
+            if (item != null && item != Items.AIR) {
+                LogManager.getLogger(Reference.MODID).info("Food Expansion (Reborn): Increasing stack of " + s + "...");
+                context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             } else {
-                LogManager.getLogger(Reference.MODID).warn("Food Expansion: Couldn't increase stack size. " + s + " is not a valid item!");
+                LogManager.getLogger(Reference.MODID).warn("Food Expansion (Reborn): Couldn't increase stack size. " + s + " is not a valid item!");
             }
         }
     }

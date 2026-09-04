@@ -1,22 +1,16 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:carrot"
-    }
+    "minecraft:bowl",
+    "minecraft:carrot",
+    "minecraft:carrot"
   ],
   "result": {
     "id": "foodexpansion:carrot_seed_soup"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCarrotSeedSoup"
     }
   ]

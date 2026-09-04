@@ -6,25 +6,17 @@
     "CCC"
   ],
   "key": {
-    "A": {
-      "item": "foodexpansion:chocolate_bar"
-    },
-    "B": {
-      "item": "minecraft:milk_bucket"
-    },
-    "C": {
-      "item": "minecraft:wheat"
-    },
-    "E": {
-      "item": "minecraft:egg"
-    }
+    "A": "foodexpansion:chocolate_bar",
+    "B": "minecraft:milk_bucket",
+    "C": "minecraft:wheat",
+    "E": "minecraft:egg"
   },
   "result": {
     "id": "foodexpansion:chocolate_cake"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeChocolateCake"
     }
   ]

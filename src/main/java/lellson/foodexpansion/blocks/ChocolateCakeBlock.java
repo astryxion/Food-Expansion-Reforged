@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
-
 public class ChocolateCakeBlock extends CakeBlock {
     public ChocolateCakeBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -34,7 +32,7 @@ public class ChocolateCakeBlock extends CakeBlock {
         return this.eatSlice(worldIn, pos, state, player);
     }
 
-    private InteractionResult eatSlice(Level world, BlockPos pos, BlockState state, @Nonnull Player player) {
+    private InteractionResult eatSlice(Level world, BlockPos pos, BlockState state, Player player) {
         if (!player.canEat(false)) {
             return InteractionResult.PASS;
         } else {

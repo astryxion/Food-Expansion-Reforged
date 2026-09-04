@@ -1,17 +1,15 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "foodexpansion:wolf_meat"
-  },
+  "ingredient": "foodexpansion:wolf_meat",
   "result": {
     "id": "foodexpansion:cooked_wolf_meat",
     "count": 1
   },
   "experience": 0.35,
   "cookingtime": 100,
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCookedWolfMeat"
     }
   ]

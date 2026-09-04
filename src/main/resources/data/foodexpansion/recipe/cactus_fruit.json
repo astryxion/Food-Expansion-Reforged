@@ -1,16 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cactus"
-    }
+    "minecraft:cactus"
   ],
   "result": {
     "id": "foodexpansion:cactus_fruit"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCactusFruit"
     }
   ]
