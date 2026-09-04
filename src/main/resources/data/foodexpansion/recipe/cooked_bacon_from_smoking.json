@@ -1,17 +1,15 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "foodexpansion:bacon"
-  },
+  "ingredient": "foodexpansion:bacon",
   "result": {
     "id": "foodexpansion:cooked_bacon",
     "count": 1
   },
   "experience": 0.35,
   "cookingtime": 100,
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCookedBacon"
     }
   ]

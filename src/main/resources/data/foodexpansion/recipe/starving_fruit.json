@@ -6,19 +6,15 @@
     "fff"
   ],
   "key": {
-    "f": {
-      "item": "minecraft:rotten_flesh"
-    },
-    "D": {
-      "item": "minecraft:diamond_block"
-    }
+    "f": "minecraft:rotten_flesh",
+    "D": "minecraft:diamond_block"
   },
   "result": {
     "id": "foodexpansion:starving_fruit"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableStarvingFruit"
     }
   ]

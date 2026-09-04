@@ -1,17 +1,15 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "tag": "c:mushrooms"
-  },
+  "ingredient": "#c:mushrooms",
   "result": {
     "id": "foodexpansion:cooked_mushroom",
     "count": 1
   },
   "experience": 0.35,
   "cookingtime": 100,
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCookedMushroom"
     }
   ]
