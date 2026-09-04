@@ -6,20 +6,15 @@
     "ggg"
   ],
   "key": {
-    "g": {
-      "item": "minecraft:golden_apple",
-      "data": "0"
-    },
-    "D": {
-      "item": "minecraft:diamond_block"
-    }
+    "g": "minecraft:golden_apple",
+    "D": "minecraft:diamond_block"
   },
   "result": {
     "id": "foodexpansion:forbidden_fruit"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableForbiddenFruit"
     }
   ]

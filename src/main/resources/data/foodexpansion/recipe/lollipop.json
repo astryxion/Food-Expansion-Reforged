@@ -6,19 +6,15 @@
     "w  "
   ],
   "key": {
-    "s": {
-      "item": "minecraft:sugar"
-    },
-    "w": {
-      "item": "minecraft:stick"
-    }
+    "s": "minecraft:sugar",
+    "w": "minecraft:stick"
   },
   "result": {
     "id": "foodexpansion:lollipop"
   },
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "foodexpansion:config_enabled",
+      "condition": "foodexpansion:config_enabled",
       "config_key": "disableLollipop"
     }
   ]

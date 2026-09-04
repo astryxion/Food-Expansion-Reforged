@@ -5,48 +5,49 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lellson.foodexpansion.FoodExpansionConfig;
 import lellson.foodexpansion.Reference;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.common.conditions.ICondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
 import org.apache.logging.log4j.LogManager;
+import org.jetbrains.annotations.Nullable;
 
-public class ConfigEnabledCondition implements ICondition {
-    private static final ResourceLocation NAME = ResourceLocation.fromNamespaceAndPath(Reference.MODID, "config_enabled");
+public class ConfigEnabledCondition implements ResourceCondition {
     public static final MapCodec<ConfigEnabledCondition> CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder
-                    .group(
-                            Codec.STRING.fieldOf("config_key").forGetter(ConfigEnabledCondition::config_key))
+                    .group(Codec.STRING.fieldOf("config_key").forGetter(ConfigEnabledCondition::configKey))
                     .apply(builder, ConfigEnabledCondition::new));
-    private final String config_key;
 
-    public ConfigEnabledCondition(String config_key) {
-        this.config_key = config_key;
+    public static final ResourceConditionType<ConfigEnabledCondition> TYPE =
+            ResourceConditionType.create(Identifier.fromNamespaceAndPath(Reference.MODID, "config_enabled"), CODEC);
+
+    private final String configKey;
+
+    public ConfigEnabledCondition(String configKey) {
+        this.configKey = configKey;
     }
 
-    private String config_key() {
-        return config_key;
+    private String configKey() {
+        return configKey;
+    }
+
+    public static void register() {
+        ResourceConditions.register(TYPE);
     }
 
     @Override
-    public boolean test(IContext context) {
+    public ResourceConditionType<?> getType() {
+        return TYPE;
+    }
+
+    @Override
+    public boolean test(@Nullable RegistryOps.RegistryInfoLookup registryInfo) {
         try {
-            return !FoodExpansionConfig.class.getField(config_key).getBoolean(null);
+            return !FoodExpansionConfig.class.getField(configKey).getBoolean(null);
         } catch (IllegalAccessException | NoSuchFieldException e) {
-            LogManager.getLogger(Reference.MODID).warn("No " + config_key + " configuration found! Details: " + e.getMessage());
+            LogManager.getLogger(Reference.MODID).warn("No " + configKey + " configuration found! Details: " + e.getMessage());
             return false;
         }
-    }
-
-    @Override
-    public MapCodec<? extends ICondition> codec() {
-        return CODEC;
-    }
-
-    @Override
-    public String toString() {
-        return "config_enabled(\"" + config_key + "\")";
-    }
-
-    public static class Serializer {
-        public static final MapCodec<ConfigEnabledCondition> INSTANCE = ConfigEnabledCondition.CODEC;
     }
 }
