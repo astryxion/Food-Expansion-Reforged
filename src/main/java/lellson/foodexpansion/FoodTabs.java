@@ -1,22 +1,26 @@
 package lellson.foodexpansion;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class FoodTabs {
-    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Reference.MODID);
+    public static final CreativeModeTab FOOD_TAB = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            new ResourceLocation(Reference.MODID, "foodexpansion_tab"),
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                    .title(Component.translatable("itemGroup.foodexpansion_tab"))
+                    .icon(FoodItems.BACON_AND_EGG::getDefaultInstance)
+                    .displayItems((params, output) -> {
+                        FoodItems.ITEMS.forEach(output::accept);
+                        output.accept(FoodBlocks.CHOCOLATE_CAKE_ITEM);
+                    })
+                    .build()
+    );
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOOD_TAB = TABS.register("foodexpansion_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.foodexpansion_tab"))
-            .icon(FoodItems.BACON_AND_EGG.get()::getDefaultInstance)
-            .displayItems((params, output) -> {
-                FoodItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
-                FoodBlocks.BLOCKS.getEntries().forEach(block -> output.accept(block.get()));
-            })
-            .withTabsBefore(CreativeModeTabs.FOOD_AND_DRINKS)
-            .build());
+    public static void init() {
+        // Static init
+    }
 }

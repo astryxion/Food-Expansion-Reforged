@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "foodexpansion:bat_wing"
+  },
+  "result": "foodexpansion:cooked_bat_wing",
+  "experience": 0.35,
+  "cookingtime": 100,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedBatWing"
+    }
+  ]
+}

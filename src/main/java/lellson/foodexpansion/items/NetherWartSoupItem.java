@@ -14,8 +14,8 @@ public class NetherWartSoupItem extends BasicFoodItem {
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level worldIn, @NotNull LivingEntity entityLiving) {
-        entityLiving.igniteForTicks(100);
-        entityLiving.getActiveEffects().removeIf(effect -> !effect.getEffect().value().isBeneficial());
+        entityLiving.setSecondsOnFire(5);
+        entityLiving.getActiveEffects().removeIf(effect -> !effect.getEffect().isBeneficial());
         return super.finishUsingItem(stack, worldIn, entityLiving);
     }
 }
