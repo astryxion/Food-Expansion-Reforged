@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "tag": "c:seeds"
-  },
+  "ingredient": "#c:seeds",
   "result": {
     "id": "foodexpansion:roasted_seed",
     "count": 1

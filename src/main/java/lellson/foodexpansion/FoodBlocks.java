@@ -11,6 +11,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class FoodBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Reference.MODID);
 
-    public static final DeferredBlock<Block> CHOCOLATE_CAKE = BLOCKS.register("chocolate_cake", () -> new ChocolateCakeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).strength(0.5F).sound(SoundType.WOOL)));
-
+    public static final DeferredBlock<Block> CHOCOLATE_CAKE = BLOCKS.registerBlock(
+            "chocolate_cake",
+            ChocolateCakeBlock::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).strength(0.5F).sound(SoundType.WOOL)
+    );
 }

@@ -4,16 +4,20 @@ import lellson.foodexpansion.config.ConfigHelper;
 import lellson.foodexpansion.config.ConfigHolder;
 import lellson.foodexpansion.crafting.conditions.ConfigEnabledCondition;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ambient.Bat;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.animal.horse.Horse;
-import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.animal.equine.Llama;
+import net.minecraft.world.entity.animal.feline.Ocelot;
+import net.minecraft.world.entity.animal.parrot.Parrot;
+import net.minecraft.world.entity.animal.polarbear.PolarBear;
+import net.minecraft.world.entity.animal.squid.Squid;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -21,7 +25,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -44,7 +47,6 @@ public class FoodExpansion {
         modContainer.registerConfig(ModConfig.Type.COMMON, ConfigHolder.COMMON_SPEC);
 
         modEventBus.addListener(this::onCommonSetup);
-        modEventBus.addListener(this::onClientSetup);
         modEventBus.addListener(this::onModifyDefaultComponents);
 
         FoodBlocks.BLOCKS.register(modEventBus);
@@ -63,10 +65,6 @@ public class FoodExpansion {
         addDrop(FoodExpansionConfig.disablePolarBearMeatDrop, PolarBear.class, FoodItems.POLAR_BEAR_MEAT.get(), FoodItems.COOKED_POLAR_BEAR_MEAT.get(), 3, true);
     }
 
-    private void onClientSetup(final FMLClientSetupEvent event) {
-
-    }
-
     private void onModifyDefaultComponents(final ModifyDefaultComponentsEvent event) {
         FoodItems.increaseStackSizes(event);
     }
@@ -79,9 +77,8 @@ public class FoodExpansion {
         DROP_LIST.put(entityClass, new Drop(cfgDisable, uncooked, cooked, maxDropAmount, alwaysDrop));
     }
 
-    @EventBusSubscriber(modid = Reference.MODID, bus = EventBusSubscriber.Bus.MOD)
-    public static class FoodRegistry {
-
+    @EventBusSubscriber(modid = Reference.MODID)
+    public static class ModEvents {
         @SubscribeEvent
         public static void onModConfig(final ModConfigEvent event) {
             final ModConfig config = event.getConfig();
@@ -92,14 +89,13 @@ public class FoodExpansion {
 
         @SubscribeEvent
         public static void register(final RegisterEvent event) {
-            event.register(Registries.ITEM, helper -> FoodBlocks.BLOCKS.getEntries().forEach(block -> helper.register(block.getId(), new BlockItem(block.get(), new Item.Properties()))));
-            event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper -> helper.register(ResourceLocation.fromNamespaceAndPath(Reference.MODID, "config_enabled"), ConfigEnabledCondition.Serializer.INSTANCE));
+            event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper ->
+                    helper.register(Identifier.fromNamespaceAndPath(Reference.MODID, "config_enabled"), ConfigEnabledCondition.CODEC));
         }
     }
 
-    @EventBusSubscriber(modid = Reference.MODID, bus = EventBusSubscriber.Bus.GAME)
-    public static class ForgeRegistry {
-
+    @EventBusSubscriber(modid = Reference.MODID)
+    public static class ForgeEvents {
         @SubscribeEvent
         public static void onLivingDrops(final LivingDropsEvent event) {
             if (!event.getEntity().isBaby()) {
@@ -134,13 +130,11 @@ public class FoodExpansion {
 
         private static boolean isBowl(Item item) {
             for (String s : FoodExpansionConfig.bowlStackSizeItems) {
-                Item bowl = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
-
+                Item bowl = BuiltInRegistries.ITEM.getValue(Identifier.parse(s));
                 if (bowl != null && bowl.equals(item)) {
                     return true;
                 }
             }
-
             return false;
         }
     }

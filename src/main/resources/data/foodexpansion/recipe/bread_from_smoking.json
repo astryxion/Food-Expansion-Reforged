@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "foodexpansion:dough"
-  },
+  "ingredient": "foodexpansion:dough",
   "result": {
     "id": "minecraft:bread",
     "count": 1

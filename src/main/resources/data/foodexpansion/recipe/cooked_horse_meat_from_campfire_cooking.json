@@ -1,8 +1,6 @@
 {
   "type": "minecraft:campfire_cooking",
-  "ingredient": {
-    "item": "foodexpansion:horse_meat"
-  },
+  "ingredient": "foodexpansion:horse_meat",
   "result": {
     "id": "foodexpansion:cooked_horse_meat",
     "count": 1

@@ -6,12 +6,8 @@
     "fff"
   ],
   "key": {
-    "f": {
-      "item": "minecraft:rotten_flesh"
-    },
-    "D": {
-      "item": "minecraft:diamond_block"
-    }
+    "f": "minecraft:rotten_flesh",
+    "D": "minecraft:diamond_block"
   },
   "result": {
     "id": "foodexpansion:starving_fruit"

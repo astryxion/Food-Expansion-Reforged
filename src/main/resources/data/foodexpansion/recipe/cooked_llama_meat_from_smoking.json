@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "foodexpansion:llama_meat"
-  },
+  "ingredient": "foodexpansion:llama_meat",
   "result": {
     "id": "foodexpansion:cooked_llama_meat",
     "count": 1

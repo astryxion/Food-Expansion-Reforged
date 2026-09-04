@@ -1,8 +1,6 @@
 {
   "type": "minecraft:campfire_cooking",
-  "ingredient": {
-    "item": "foodexpansion:squid"
-  },
+  "ingredient": "foodexpansion:squid",
   "result": {
     "id": "foodexpansion:cooked_squid",
     "count": 1

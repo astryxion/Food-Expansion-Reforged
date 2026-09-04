@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "foodexpansion:cooked_bat_wing"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:milk_bucket"
-    }
+    "minecraft:bowl",
+    "foodexpansion:cooked_bat_wing",
+    "minecraft:carrot",
+    "minecraft:milk_bucket"
   ],
   "result": {
     "id": "foodexpansion:bat_soup"
