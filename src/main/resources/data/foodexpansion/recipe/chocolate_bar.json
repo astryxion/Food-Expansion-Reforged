@@ -10,9 +10,9 @@
   "result": {
     "id": "foodexpansion:chocolate_bar"
   },
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableRecipeChocolateBar"
     }
   ]

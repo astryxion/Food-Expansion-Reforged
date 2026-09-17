@@ -7,9 +7,9 @@
   },
   "experience": 0.35,
   "cookingtime": 200,
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableRecipeCookedLlamaMeat"
     }
   ]

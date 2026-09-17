@@ -12,9 +12,9 @@
   "result": {
     "id": "foodexpansion:veggie_stew"
   },
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableRecipeVeggieStew"
     }
   ]

@@ -8,9 +8,9 @@
   "result": {
     "id": "foodexpansion:spider_soup"
   },
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableRecipeSpiderSoup"
     }
   ]

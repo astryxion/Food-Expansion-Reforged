@@ -12,9 +12,9 @@
   "result": {
     "id": "foodexpansion:forbidden_fruit"
   },
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableForbiddenFruit"
     }
   ]

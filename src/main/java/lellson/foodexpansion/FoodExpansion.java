@@ -1,12 +1,11 @@
 package lellson.foodexpansion;
 
-import lellson.foodexpansion.config.ModConfig;
+import lellson.foodexpansion.config.ConfigHelper;
+import lellson.foodexpansion.config.ConfigHolder;
 import lellson.foodexpansion.crafting.conditions.ConfigEnabledCondition;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.equine.Horse;
@@ -17,54 +16,58 @@ import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.entity.animal.squid.Squid;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class FoodExpansion implements ModInitializer {
+@Mod(Reference.MODID)
+public class FoodExpansion {
     public static final Map<Class<?>, Drop> DROP_LIST = new HashMap<>();
 
     public static FoodExpansion instance;
 
-    @Override
-    public void onInitialize() {
+    public FoodExpansion(IEventBus modEventBus, ModContainer modContainer) {
         instance = this;
 
-        ModConfig.load();
+        modContainer.registerConfig(ModConfig.Type.COMMON, ConfigHolder.COMMON_SPEC);
 
-        FoodBlocks.init();
-        FoodItems.init();
-        FoodTabs.init();
-        ConfigEnabledCondition.register();
+        modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(this::onModifyDefaultComponents);
 
-        DefaultItemComponentEvents.MODIFY.register(FoodItems::increaseStackSizes);
+        FoodBlocks.BLOCKS.register(modEventBus);
+        FoodItems.ITEMS.register(modEventBus);
+        FoodTabs.TABS.register(modEventBus);
+    }
 
-        addDrop(FoodExpansionConfig.disableSquidDrop, Squid.class, FoodItems.SQUID, FoodItems.COOKED_SQUID, 2);
-        addDrop(FoodExpansionConfig.disableHorseMeatDrop, Horse.class, FoodItems.HORSE_MEAT, FoodItems.COOKED_HORSE_MEAT, 3, true);
-        addDrop(FoodExpansionConfig.disableBatWingDrop, Bat.class, FoodItems.BAT_WING, FoodItems.COOKED_BAT_WING, 1);
-        addDrop(FoodExpansionConfig.disableWolfMeatDrop, Wolf.class, FoodItems.WOLF_MEAT, FoodItems.COOKED_WOLF_MEAT, 2, true);
-        addDrop(FoodExpansionConfig.disableOcelotMeatDrop, Ocelot.class, FoodItems.OCELOT_MEAT, FoodItems.COOKED_OCELOT_MEAT, 1, true);
-        addDrop(FoodExpansionConfig.disableParrotMeatDrop, Parrot.class, FoodItems.PARROT_MEAT, FoodItems.COOKED_PARROT_MEAT, 1, true);
-        addDrop(FoodExpansionConfig.disableLlamaMeatDrop, Llama.class, FoodItems.LLAMA_MEAT, FoodItems.COOKED_LLAMA_MEAT, 2, true);
-        addDrop(FoodExpansionConfig.disablePolarBearMeatDrop, PolarBear.class, FoodItems.POLAR_BEAR_MEAT, FoodItems.COOKED_POLAR_BEAR_MEAT, 3, true);
+    private void onCommonSetup(final FMLCommonSetupEvent event) {
+        addDrop(FoodExpansionConfig.disableSquidDrop, Squid.class, FoodItems.SQUID.get(), FoodItems.COOKED_SQUID.get(), 2);
+        addDrop(FoodExpansionConfig.disableHorseMeatDrop, Horse.class, FoodItems.HORSE_MEAT.get(), FoodItems.COOKED_HORSE_MEAT.get(), 3, true);
+        addDrop(FoodExpansionConfig.disableBatWingDrop, Bat.class, FoodItems.BAT_WING.get(), FoodItems.COOKED_BAT_WING.get(), 1);
+        addDrop(FoodExpansionConfig.disableWolfMeatDrop, Wolf.class, FoodItems.WOLF_MEAT.get(), FoodItems.COOKED_WOLF_MEAT.get(), 2, true);
+        addDrop(FoodExpansionConfig.disableOcelotMeatDrop, Ocelot.class, FoodItems.OCELOT_MEAT.get(), FoodItems.COOKED_OCELOT_MEAT.get(), 1, true);
+        addDrop(FoodExpansionConfig.disableParrotMeatDrop, Parrot.class, FoodItems.PARROT_MEAT.get(), FoodItems.COOKED_PARROT_MEAT.get(), 1, true);
+        addDrop(FoodExpansionConfig.disableLlamaMeatDrop, Llama.class, FoodItems.LLAMA_MEAT.get(), FoodItems.COOKED_LLAMA_MEAT.get(), 2, true);
+        addDrop(FoodExpansionConfig.disablePolarBearMeatDrop, PolarBear.class, FoodItems.POLAR_BEAR_MEAT.get(), FoodItems.COOKED_POLAR_BEAR_MEAT.get(), 3, true);
+    }
 
-        ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
-            if (!entity.isBaby()) {
-                for (Class<?> entityClass : DROP_LIST.keySet()) {
-                    if (entityClass.isInstance(entity)) {
-                        ItemEntity item = DROP_LIST.get(entityClass).getDrop(entity);
-                        if (item != null) {
-                            entity.level().addFreshEntity(item);
-                        }
-                        break;
-                    }
-                }
-            }
-        });
+    private void onModifyDefaultComponents(final ModifyDefaultComponentsEvent event) {
+        FoodItems.increaseStackSizes(event);
     }
 
     private void addDrop(boolean cfgDisable, Class<?> entityClass, Item uncooked, Item cooked, int maxDropAmount) {
@@ -75,30 +78,66 @@ public class FoodExpansion implements ModInitializer {
         DROP_LIST.put(entityClass, new Drop(cfgDisable, uncooked, cooked, maxDropAmount, alwaysDrop));
     }
 
-    public static boolean isBowl(Item item) {
-        for (String s : FoodExpansionConfig.bowlStackSizeItems) {
-            Item bowl = BuiltInRegistries.ITEM.getValue(Identifier.parse(s));
-
-            if (bowl != null && bowl.equals(item)) {
-                return true;
+    @EventBusSubscriber(modid = Reference.MODID)
+    public static class ModEvents {
+        @SubscribeEvent
+        public static void onModConfig(final ModConfigEvent event) {
+            final ModConfig config = event.getConfig();
+            if (config.getSpec() == ConfigHolder.COMMON_SPEC) {
+                ConfigHelper.bakeCommon(config);
             }
         }
 
-        return false;
+        @SubscribeEvent
+        public static void register(final RegisterEvent event) {
+            event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper ->
+                    helper.register(Identifier.fromNamespaceAndPath(Reference.MODID, "config_enabled"), ConfigEnabledCondition.CODEC));
+        }
     }
 
-    public static ItemStack handleBowlStackFinish(Player player, ItemStack usedBeforeFinish, ItemStack result) {
-        if (isBowl(usedBeforeFinish.getItem()) && !player.isCreative()) {
-            ItemStack remaining = usedBeforeFinish.copy();
-            remaining.setCount(remaining.getCount() - 1);
-            if (remaining.isEmpty()) {
-                return result;
-            } else if (!player.getInventory().add(result.copy())) {
-                player.drop(result, false, Prediction.SERVER_ONLY);
+    @EventBusSubscriber(modid = Reference.MODID)
+    public static class ForgeEvents {
+        @SubscribeEvent
+        public static void onLivingDrops(final LivingDropsEvent event) {
+            if (!event.getEntity().isBaby()) {
+                for (Class<?> entityClass : DROP_LIST.keySet()) {
+                    if (entityClass.isInstance(event.getEntity())) {
+                        ItemEntity item = DROP_LIST.get(entityClass).getDrop(event.getEntity());
+                        if (item != null) {
+                            event.getDrops().add(item);
+                        }
+                        break;
+                    }
+                }
             }
-            return remaining;
         }
-        return result;
+
+        @SubscribeEvent
+        public static void onLivingEntityUseItem(LivingEntityUseItemEvent.Finish event) {
+            if (event.getEntity() instanceof Player player) {
+                if (isBowl(event.getItem().getItem()) && !player.isCreative()) {
+                    ItemStack result = event.getResultStack().copy();
+                    ItemStack itemStack = event.getItem().copy();
+                    itemStack.setCount(itemStack.getCount() - 1);
+                    event.setResultStack(itemStack);
+                    if (itemStack.isEmpty()) {
+                        event.setResultStack(result);
+                    } else if (!player.getInventory().add(result.copy())) {
+                        player.drop(result, false, Prediction.SERVER_ONLY);
+                    }
+                }
+            }
+        }
+
+        private static boolean isBowl(Item item) {
+            for (String s : FoodExpansionConfig.bowlStackSizeItems) {
+                Item bowl = BuiltInRegistries.ITEM.getValue(Identifier.parse(s));
+                if (bowl != null && bowl.equals(item)) {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 
     public static class Drop {

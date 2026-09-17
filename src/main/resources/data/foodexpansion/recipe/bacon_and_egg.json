@@ -7,9 +7,9 @@
   "result": {
     "id": "foodexpansion:bacon_and_egg"
   },
-  "fabric:load_conditions": [
+  "neoforge:conditions": [
     {
-      "condition": "foodexpansion:config_enabled",
+      "type": "foodexpansion:config_enabled",
       "config_key": "disableRecipeBaconAndEgg"
     }
   ]

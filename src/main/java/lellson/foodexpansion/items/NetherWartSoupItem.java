@@ -7,7 +7,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 public class NetherWartSoupItem extends BasicFoodItem {
-
     public NetherWartSoupItem(Item.Properties properties) {
         super(properties);
     }
