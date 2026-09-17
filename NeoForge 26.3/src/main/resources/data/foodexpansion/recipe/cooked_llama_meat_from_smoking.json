@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "foodexpansion:llama_meat",
+  "result": {
+    "id": "foodexpansion:cooked_llama_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedLlamaMeat"
+    }
+  ]
+}

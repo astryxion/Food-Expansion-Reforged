@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "foodexpansion:dough",
+  "result": {
+    "id": "minecraft:bread",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableDough"
+    }
+  ]
+}

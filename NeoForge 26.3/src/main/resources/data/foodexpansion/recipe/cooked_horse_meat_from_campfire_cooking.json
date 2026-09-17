@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "foodexpansion:horse_meat",
+  "result": {
+    "id": "foodexpansion:cooked_horse_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 600,
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedHorseMeat"
+    }
+  ]
+}

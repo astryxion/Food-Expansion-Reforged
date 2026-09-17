@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "foodexpansion:cooked_bat_wing",
+    "minecraft:carrot",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "foodexpansion:bat_soup"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeBatSoup"
+    }
+  ]
+}

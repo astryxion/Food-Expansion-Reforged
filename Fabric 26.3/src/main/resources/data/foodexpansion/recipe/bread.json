@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "foodexpansion:dough",
+  "result": {
+    "id": "minecraft:bread",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableDough"
+    }
+  ]
+}

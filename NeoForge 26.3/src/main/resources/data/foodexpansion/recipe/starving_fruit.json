@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "fff",
+    "fDf",
+    "fff"
+  ],
+  "key": {
+    "f": "minecraft:rotten_flesh",
+    "D": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "foodexpansion:starving_fruit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "foodexpansion:config_enabled",
+      "config_key": "disableStarvingFruit"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "foodexpansion:horse_meat",
+  "result": {
+    "id": "foodexpansion:cooked_horse_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100,
+  "fabric:load_conditions": [
+    {
+      "condition": "foodexpansion:config_enabled",
+      "config_key": "disableRecipeCookedHorseMeat"
+    }
+  ]
+}
